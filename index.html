@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simba Cement Kenya | Building Kenya Together</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #f8f6f2;  /* warm off-white */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .business-card {
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    /* hero header with cement texture vibe */
+    .hero {
+      background: linear-gradient(125deg, #1e2a37 0%, #2c3e4f 100%);
+      padding: 1.8rem 2.5rem 1.5rem 2.5rem;
+      color: white;
+      border-bottom: 6px solid #e5b13b;
+    }
+
+    .top-brand {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .logo-area h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .logo-area h1 span {
+      color: #e5b13b;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .logo-tagline {
+      font-size: 1rem;
+      font-weight: 400;
+      margin-top: 0.2rem;
+      color: #cdddee;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-tagline i {
+      color: #e5b13b;
+    }
+
+    .helpline-block {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(4px);
+      padding: 0.9rem 2rem 0.9rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 215, 100, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .helpline-block i {
+      font-size: 2rem;
+      color: #e5b13b;
+    }
+
+    .helpline-block .phone-number {
+      background: white;
+      color: #1e2a37;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      margin-left: 0.3rem;
+    }
+
+    .sub-headline {
+      font-size: 1.25rem;
+      font-weight: 300;
+      margin-top: 0.8rem;
+      border-left: 4px solid #e5b13b;
+      padding-left: 1.2rem;
+    }
+
+    .sub-headline strong {
+      font-weight: 600;
+      color: #e5b13b;
+    }
+
+    /* main content grid — two columns from the two images */
+    .grid-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: #f2ede4;
+    }
+
+    .panel {
+      padding: 2.2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      transition: all 0.2s;
+    }
+
+    .panel-left {
+      border-right: 2px dashed #d9cdb3;
+    }
+
+    .pill-icon {
+      background: #f0e9db;
+      width: fit-content;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2c3e4f;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid #d8cfbc;
+    }
+
+    .product-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-title .stamp {
+      background: #e5b13b;
+      color: #1e2a37;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin-left: 0.8rem;
+      vertical-align: middle;
+    }
+
+    .cement-type {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #4a4a4a;
+      margin-bottom: 0.8rem;
+    }
+
+    .badge-50kg {
+      background: #2c3e4f;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      border: 1px solid #e5b13b;
+      align-self: flex-start;
+    }
+
+    .description {
+      font-size: 1.1rem;
+      color: #2b2b2b;
+      margin: 1rem 0 1.4rem 0;
+      line-height: 1.5;
+      border-left: 3px solid #e5b13b;
+      padding-left: 1rem;
+      background: #faf8f3;
+      padding: 1rem;
+      border-radius: 0 20px 20px 0;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.2rem 0 1rem;
+    }
+
+    .btn {
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      transition: 0.15s;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      background: #e5b13b;
+      color: #1e2a37;
+      border: 1px solid transparent;
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: white;
+    }
+
+    .btn-wa i {
+      font-size: 1.3rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1e2a37;
+      color: #1e2a37;
+    }
+
+    .btn-outline i {
+      color: #e5b13b;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+      background: #cf9f2f;
+    }
+
+    .btn-wa:hover {
+      background: #20b859;
+    }
+
+    .btn-outline:hover {
+      background: #1e2a37;
+      color: white;
+    }
+
+    .btn-outline:hover i {
+      color: #e5b13b;
+    }
+
+    /* right panel — one-stop supplier section */
+    .one-stop-tag {
+      background: #1e2a37;
+      color: #e5b13b;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      border: 1px solid #e5b13b;
+    }
+
+    .supplier-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .supplier-title .simba-strong {
+      background: linear-gradient(145deg, #1e2a37, #2c3e4f);
+      color: #e5b13b;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 1.8rem;
+      font-weight: 800;
+      display: inline-block;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-cluster {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .cluster-item {
+      background: #f7f3eb;
+      border-radius: 1.2rem;
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      font-weight: 600;
+      color: #1e2a37;
+      border: 1px solid #ddd2be;
+      box-shadow: 0 6px 0 #d0c0a5;
+      transition: 0.1s;
+    }
+
+    .cluster-item i {
+      font-size: 2rem;
+      color: #e5b13b;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .cluster-item span {
+      font-size: 1rem;
+    }
+
+    .tools-line {
+      margin-top: 0.8rem;
+      font-size: 1.1rem;
+      background: #e9e1d3;
+      padding: 0.9rem 1.2rem;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tools-line i {
+      color: #2c3e4f;
+      font-size: 1.4rem;
+    }
+
+    .tools-line strong {
+      color: #1e2a37;
+      font-weight: 700;
+    }
+
+    .helpline-duplicate {
+      margin-top: 1.8rem;
+      background: #fff7e3;
+      border-radius: 60px;
+      padding: 0.8rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #e5b13b;
+      width: fit-content;
+    }
+
+    .helpline-duplicate i {
+      font-size: 1.8rem;
+      color: #1e2a37;
+    }
+
+    .footer-note {
+      background: #1e2a37;
+      color: #cdddee;
+      padding: 1rem 2.5rem;
+      text-align: center;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      border-top: 2px solid #e5b13b;
+    }
+
+    .footer-note a {
+      color: #e5b13b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px dotted #e5b13b;
+      margin: 0.6rem 0;
+    }
+
+    /* mobile */
+    @media (max-width: 750px) {
+      .grid-panels {
+        grid-template-columns: 1fr;
+      }
+      .panel-left {
+        border-right: none;
+        border-bottom: 2px dashed #d9cdb3;
+      }
+      .top-brand {
+        flex-direction: column;
+        align-items: start;
+        gap: 1rem;
+      }
+      .hero {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="business-card">
+
+    <!-- hero section — unified from both images (helpline + Simba Cement) -->
+    <div class="hero">
+      <div class="top-brand">
+        <div class="logo-area">
+          <h1><span>SIMBA</span> CEMENT</h1>
+          <div class="logo-tagline">
+            <i class="fas fa-handshake"></i> Building Kenya Together
+          </div>
+        </div>
+        <div class="helpline-block">
+          <i class="fas fa-headset"></i>
+          <span>HELPLINE <span class="phone-number">0787792479</span></span>
+        </div>
+      </div>
+      <div class="sub-headline">
+        <i class="fas fa-check-circle" style="color:#e5b13b;"></i> 
+        Your professional <strong>one‑stop supplier</strong> for building materials & hardware
+      </div>
+    </div>
+
+    <!-- Two-column panel: left = cement product (first image) , right = one-stop (second image) -->
+    <div class="grid-panels">
+
+      <!-- LEFT PANEL: Simba Cement 32.5R PPC – 50KG (best-selling) -->
+      <div class="panel panel-left">
+        <div class="pill-icon">
+          <i class="fas fa-crown" style="color:#e5b13b;"></i> BEST-SELLER
+        </div>
+        <div class="product-title">
+          SIMBA CEMENT 32.5R PPC <span class="stamp">50KG</span>
+        </div>
+        <div class="cement-type">
+          <i class="fas fa-weight-scale"></i> General purpose · Premium
+        </div>
+        <div class="badge-50kg">
+          <i class="fas fa-sack"></i> 50kg · 32.5R PPC
+        </div>
+        <div class="description">
+          <i class="fas fa-star" style="color:#e5b13b;"></i> 
+          Best-selling general-purpose cement for foundations, slabs, block making & plaster. Strong & durable.
+        </div>
+
+        <!-- CTAs exactly from first image: Order via WhatsApp, Call to Order, Request a Quote -->
+        <div class="cta-row">
+          <a href="#" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+          <a href="#" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call to Order</a>
+          <a href="#" class="btn btn-outline"><i class="fas fa-file-invoice"></i> Request a Quote</a>
+        </div>
+
+        <!-- subtle note: helpline reappears (consistent) -->
+        <div style="margin-top: 1.8rem; font-size:0.95rem; color:#4f4f4f;">
+          <i class="fas fa-phone-alt" style="color:#e5b13b;"></i> <strong>Helpline also: 0787792479</strong> (24/7)
+        </div>
+        <hr>
+        <div style="display:flex; gap:2rem; color:#2c3e4f;">
+          <span><i class="fas fa-truck"></i> Kenya wide delivery</span>
+          <span><i class="fas fa-shield"></i> factory price</span>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: With Simba Strength – one-stop supplier (cabro, blockery, tiles, marble, granite, tools) -->
+      <div class="panel">
+        <div class="one-stop-tag">
+          <i class="fas fa-gem"></i> WITH SIMBA STRENGTH
+        </div>
+
+        <div class="supplier-title">
+          <span class="simba-strong">One‑stop supplier</span>
+        </div>
+
+        <!-- product cluster: exactly from image: cabro, blockery tiles, marble, granite, hardware tools -->
+        <div class="product-cluster">
+          <div class="cluster-item"><i class="fas fa-draw-polygon"></i> <span>CABRO</span></div>
+          <div class="cluster-item"><i class="fas fa-cubes"></i> <span>BLOCKERY TILES</span></div>
+          <div class="cluster-item"><i class="fas fa-gem"></i> <span>MARBLE</span></div>
+          <div class="cluster-item"><i class="fas fa-mountain"></i> <span>GRANITE</span></div>
+        </div>
+
+        <div class="tools-line">
+          <i class="fas fa-tools"></i> <strong>HARDWARE TOOLS</strong> 
+          <span style="margin-left: auto; background:#1e2a37; color: white; padding:0.2rem 1rem; border-radius:40px;">professional grade</span>
+        </div>
+
+        <!-- additional descriptive text from image -->
+        <p style="margin: 2rem 0 1rem; font-size:1.1rem; background:#e9e1d3; padding:1rem; border-radius:24px;">
+          <i class="fas fa-check-circle" style="color:#e5b13b;"></i> 
+          Your professional one‑stop supplier for <strong>Simba cement, cabro, blockery tiles, marble, granite & hardware tools</strong>. 
+          Building Kenya Together.
+        </p>
+
+        <!-- visible helpline number again, as in image -->
+        <div class="helpline-duplicate">
+          <i class="fas fa-headset"></i> 
+          <span>HELPLINE <strong style="font-size:1.3rem;">07877924797</strong></span>
+          <span style="background:#e5b13b; border-radius:30px; padding:0.2rem 1rem; margin-left:0.5rem;">call or WhatsApp</span>
+        </div>
+
+        <!-- subtle link to website (from both images) -->
+        <div style="margin-top: 1.2rem; opacity:0.8;">
+          <i class="fas fa-globe"></i> simbacementfactory.co.ke
+        </div>
+      </div>
+    </div>
+
+    <!-- footer note repeating brand message -->
+    <div class="footer-note">
+      <i class="fas fa-handshake"></i> <strong>SIMBA CEMENT</strong> — Building Kenya Together | Helpline: 0787792479 |
+      <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp order</a> | simbacementfactory.co.ke
+    </div>
+  </div>
+
+  <!-- dummy click prevention (all # links stay on page) -->
+  <script>
+    (function() {
+      const links = document.querySelectorAll('a[href="#"]');
+      links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert('📞 Please call our helpline 0787792479 or use WhatsApp to make your order.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
